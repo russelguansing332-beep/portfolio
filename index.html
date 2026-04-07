@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Russel Guansing - Home</title>
+    <style>
+        /* === RESET & BASE === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* === CONTAINER === */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        /* === HEADER & NAVIGATION === */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px 40px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 30px;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        nav a.active {
+            background: white;
+            color: #667eea;
+        }
+
+        #logoutLink {
+            background: #e53e3e;
+        }
+
+        #logoutLink:hover {
+            background: #c53030;
+        }
+
+        /* === TYPOGRAPHY === */
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #667eea;
+            font-size: 1.2em;
+            font-weight: 500;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #4a5568;
+            line-height: 1.8;
+        }
+
+        /* === BUTTONS === */
+        .btn {
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px 0;
+        }
+
+        .btn-secondary {
+            background: #48bb78;
+            color: white;
+            box-shadow: 0 4px 15px rgba(72, 187, 120, 0.4);
+        }
+
+        .btn-secondary:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+        }
+
+        .btn-toggle {
+            background: #ed8936;
+            color: white;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(237, 137, 54, 0.4);
+        }
+
+        .btn-toggle:hover {
+            background: #dd6b20;
+        }
+
+        /* === CARDS & LISTS === */
+        .card {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .list-item {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.3s;
+        }
+
+        .list-item:hover {
+            transform: translateX(5px);
+        }
+
+        .list-item .icon {
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .skills-section {
+            background: linear-gradient(135deg, #f6f9fc 0%, #f1f5f9 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .skill-tag {
+            background: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .skill-tag:hover {
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* === FOOTER === */
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <!-- AUTH CHECK: Redirect if not logged in -->
+    <script>
+        if (!sessionStorage.getItem('loggedIn')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+
+    <div class="container">
+        <header>
+            <nav>
+                <a href="index.html" class="active">Home</a>
+                <a href="about.html">About</a>
+                <a href="projects.html">Projects</a>
+                <a href="contact.html">Contact</a>
+                <a href="#" id="logoutLink">Logout</a>
+            </nav>
+        </header>
+
+        <div class="content">
+            <h1>Russel Guansing</h1>
+            <div class="subtitle">2nd Year BSIT Student</div>
+
+            <div class="card">
+                <h3> About Me</h3>
+                <p>Hi! I'm a second-year BSIT student at Our Lady of the Sacred Heart College. I'm passionate about web development and constantly learning new technologies.</p>
+            </div>
+
+            <div class="card">
+                <h3> What I'm Studying Now</h3>
+                <div class="list-item">
+                    <div class="icon">1</div>
+                    <span>HTML & CSS Basics</span>
+                </div>
+                <div class="list-item">
+                    <div class="icon">2</div>
+                    <span>Computer Fundamentals</span>
+                </div>
+                <div class="list-item">
+                    <div class="icon">3</div>
+                    <span>Basic Programming Logic</span>
+                </div>
+            </div>
+
+            <button id="toggleBtn" class="btn btn-toggle"> Show Additional Skills</button>
+
+            <div id="skillsList" class="skills-section hidden">
+                <h3 style="color: #2d3748;"> Additional Skills I'm Learning</h3>
+                <div class="skills-grid">
+                    <div class="skill-tag">JavaScript Basics</div>
+                    <div class="skill-tag">Responsive Web Design</div>
+                    <div class="skill-tag">Basic Python</div>
+                    <div class="skill-tag">Database Fundamentals</div>
+                </div>
+            </div>
+
+            <button id="exploreBtn" class="btn btn-secondary"> Explore My Projects</button>
+        </div>
+
+        <footer>© 2026 Russel Guansing | 2nd Year BSIT</footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle Skills
+            const toggleBtn = document.getElementById('toggleBtn');
+            const skillsList = document.getElementById('skillsList');
+
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', function() {
+                    skillsList.classList.toggle('hidden');
+                    toggleBtn.textContent = skillsList.classList.contains('hidden') ? ' Show Additional Skills' : '⬆️ Hide Additional Skills';
+                });
+            }
+
+            // Explore Button
+            const exploreBtn = document.getElementById('exploreBtn');
+            if (exploreBtn) {
+                exploreBtn.addEventListener('click', function() {
+                    window.location.href = 'projects.html';
+                });
+            }
+
+            // Logout
+            const logoutLink = document.getElementById('logoutLink');
+            if (logoutLink) {
+                logoutLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    sessionStorage.removeItem('loggedIn');
+                    sessionStorage.removeItem('currentUser');
+                    window.location.href = 'login.html';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
